@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Elegent Interior Studio | jQuery Design Lab</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+<header class="hero">
+<nav><a class="logo" href="#"><span class="logo-icon">E</span><span>Elegent<small>INTERIOR STUDIO</small></span></a><div class="links"><a href="#studio">Studio</a><a href="#calculators">Estimators</a><a href="#customizer">Customize</a></div><a class="nav-btn" href="#calculators">Start designing ↗</a></nav>
+<div class="hero-copy"><span class="eyebrow">DESIGN YOUR EVERYDAY</span><h1>Make room for<br><i>beautiful living.</i></h1><p>Explore a more thoughtful home with personalized interiors, considered details, and a space that feels like you.</p><a class="primary" href="#calculators">Explore the studio <b>↓</b></a></div>
+<div class="hero-bottom"><span>INTERIOR DESIGN · SPACE PLANNING · STYLING</span><span>01 / 03</span></div>
+</header>
+<main>
+<section class="intro section" id="studio"><div><span class="eyebrow">A LITTLE ABOUT US</span><h2>Spaces that tell<br><i>your story.</i></h2></div><p>From a calm bedroom to a lively living room, we bring together materials, colors, and ideas to create interiors that feel considered and welcoming.</p></section>
+<section class="gallery section"><div class="section-head"><div><span class="eyebrow">INSPIRATION BOARD</span><h2>Find your <i>feeling.</i></h2></div><span class="tiny">A CURATED LOOK AT HOME</span></div><div class="gallery-grid"><figure class="wide"><img src="images/living.svg" alt="Warm living room interior"><figcaption>01 / The living space <span>Warm minimalism</span></figcaption></figure><figure><img src="images/bedroom.svg" alt="Serene bedroom"><figcaption>02 / The bedroom <span>Soft and serene</span></figcaption></figure><figure><img src="images/dining.svg" alt="Natural dining room"><figcaption>03 / The dining room <span>Natural textures</span></figcaption></figure></div></section>
+<section class="tools section" id="calculators"><div class="section-head"><div><span class="eyebrow">INTERACTIVE JQUERY LAB</span><h2>Plan it. Price it.<br><i>Personalize it.</i></h2></div><p class="section-desc">Use the tools to estimate your design budget and customize a room concept. Calculations and styling are powered by jQuery.</p></div>
+<div class="tool-grid">
+<article class="tool-card budget"><div class="tool-top"><span>01</span><small>BUDGET PLANNER</small></div><h3>Make every rupee count.</h3><p class="sub">Allocate your interior budget across key areas.</p>
+<label>Total budget (₹)<input type="number" id="budget" value="200000" min="1"></label>
+<div class="percent-fields"><label>Furniture %<input type="number" id="furniture" value="40" min="0"></label><label>Finishes %<input type="number" id="finishes" value="30" min="0"></label><label>Lighting %<input type="number" id="lighting" value="15" min="0"></label><label>Reserve %<input type="number" id="reserve" value="15" min="0"></label></div>
+<button class="button" id="budgetBtn">Calculate allocation <span>↗</span></button><div id="budgetResult" class="result" aria-live="polite"></div></article>
+<article class="tool-card estimate"><div class="tool-top"><span>02</span><small>ROOM DESIGN ESTIMATOR</small></div><h3>A room, your way.</h3><p class="sub">Choose a design package and room size.</p>
+<label>Room type<select id="roomType"><option value="living">Living room</option><option value="bedroom">Bedroom</option><option value="dining">Dining room</option><option value="studio">Studio apartment</option></select></label>
+<label>Design package<select id="package"><option value="350">Essential — ₹350 / sq.ft</option><option value="550">Signature — ₹550 / sq.ft</option><option value="850">Luxe — ₹850 / sq.ft</option></select></label>
+<label>Room area (sq. ft.)<input type="number" id="area" value="180" min="1"></label>
+<label>Styling add-on<select id="addon"><option value="0">No add-on — ₹0</option><option value="8000">Decor styling — ₹8,000</option><option value="15000">Premium lighting — ₹15,000</option></select></label>
+<button class="button" id="estimateBtn">Estimate project <span>↗</span></button><div id="estimateResult" class="result" aria-live="polite"></div></article>
+</div></section>
+<section class="custom section" id="customizer"><div class="custom-intro"><span class="eyebrow">03 / LIVE ROOM CUSTOMIZER</span><h2>Change the room.<br><i>Change the mood.</i></h2><p>Choose a palette and furniture finish. Watch the preview respond instantly.</p></div>
+<div class="custom-layout"><div class="room-preview" id="roomPreview"><div class="window"><span></span></div><div class="art"><div></div></div><div class="plant"><i></i><b></b><span></span></div><div class="sofa"><div class="cushion"></div><div class="cushion two"></div></div><div class="table"><span></span></div><div class="rug"></div></div>
+<div class="controls"><div class="control-group"><h4>Wall palette</h4><div class="swatches"><button class="swatch active" data-wall="#e5d9c7" style="background:#e5d9c7" aria-label="Sand"></button><button class="swatch" data-wall="#d2ddd4" style="background:#d2ddd4" aria-label="Sage"></button><button class="swatch" data-wall="#c8d4df" style="background:#c8d4df" aria-label="Blue"></button><button class="swatch" data-wall="#d8c4c1" style="background:#d8c4c1" aria-label="Rose"></button></div></div>
+<div class="control-group"><h4>Sofa fabric</h4><div class="swatches"><button class="fabric active" data-fabric="#a98d72" style="background:#a98d72" aria-label="Taupe"></button><button class="fabric" data-fabric="#737e68" style="background:#737e68" aria-label="Olive"></button><button class="fabric" data-fabric="#6f8291" style="background:#6f8291" aria-label="Slate"></button><button class="fabric" data-fabric="#b67c6a" style="background:#b67c6a" aria-label="Clay"></button></div></div>
+<button class="button reset" id="resetRoom">Reset room <span>↺</span></button><p class="preview-note" id="previewNote">Warm sand walls · Taupe upholstery</p></div></div></section>
+</main>
+<footer><a class="logo" href="#"><span class="logo-icon">E</span><span>Elegent<small>INTERIOR STUDIO</small></span></a><p>Thoughtfully designed. Beautifully lived.</p><span>© <span id="year"></span> Elegent Interior Studio</span></footer>
+<script src="script.js"></script>
+</body></html>
