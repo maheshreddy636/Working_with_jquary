@@ -8,7 +8,7 @@ $(document).ready(function () {
     var lighting = Number($("#lighting").val());
     var reserve = Number($("#reserve").val());
     var totalPercent = furniture + finishes + lighting + reserve;
-    if (amount <= 0 || totalPercent !== 100 || furniture < 0 || finishes < 0 || lighting < 0 || reserve < 0) {
+    if (!Number.isFinite(amount) || amount <= 0 || Math.abs(totalPercent - 100) > 1e-8 || furniture < 0 || finishes < 0 || lighting < 0 || reserve < 0) {
       $("#budgetResult").html('<p class="error">Please enter a positive budget and percentages totaling exactly 100%.</p>');
       return;
     }
